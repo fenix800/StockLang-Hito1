@@ -1,0 +1,245 @@
+[
+  {
+    "op": "declare",
+    "name": "lapiz",
+    "value": 10
+  },
+  {
+    "op": "declare",
+    "name": "cuaderno",
+    "value": 5
+  },
+  {
+    "op": "const",
+    "dest": "t1",
+    "value": 2
+  },
+  {
+    "op": "const",
+    "dest": "t2",
+    "value": 3
+  },
+  {
+    "op": "mul",
+    "dest": "t3",
+    "left": "t1",
+    "right": "t2"
+  },
+  {
+    "op": "load",
+    "dest": "t4",
+    "name": "lapiz"
+  },
+  {
+    "op": "positive",
+    "arg": "t3"
+  },
+  {
+    "op": "add",
+    "dest": "t5",
+    "left": "t4",
+    "right": "t3"
+  },
+  {
+    "op": "store",
+    "name": "lapiz",
+    "arg": "t5"
+  },
+  {
+    "op": "const",
+    "dest": "t6",
+    "value": 2
+  },
+  {
+    "op": "load",
+    "dest": "t7",
+    "name": "cuaderno"
+  },
+  {
+    "op": "positive",
+    "arg": "t6"
+  },
+  {
+    "op": "sub",
+    "dest": "t8",
+    "left": "t7",
+    "right": "t6"
+  },
+  {
+    "op": "store",
+    "name": "cuaderno",
+    "arg": "t8"
+  },
+  {
+    "op": "load",
+    "dest": "t9",
+    "name": "lapiz"
+  },
+  {
+    "op": "const",
+    "dest": "t10",
+    "value": 15
+  },
+  {
+    "op": "cmp",
+    "dest": "t11",
+    "left": "t9",
+    "right": "t10",
+    "comparator": "<"
+  },
+  {
+    "op": "branch_false",
+    "arg": "t11",
+    "label": "L1"
+  },
+  {
+    "op": "const",
+    "dest": "t12",
+    "value": 10
+  },
+  {
+    "op": "load",
+    "dest": "t13",
+    "name": "lapiz"
+  },
+  {
+    "op": "positive",
+    "arg": "t12"
+  },
+  {
+    "op": "add",
+    "dest": "t14",
+    "left": "t13",
+    "right": "t12"
+  },
+  {
+    "op": "store",
+    "name": "lapiz",
+    "arg": "t14"
+  },
+  {
+    "op": "jump",
+    "label": "L2"
+  },
+  {
+    "op": "label",
+    "name": "L1"
+  },
+  {
+    "op": "const",
+    "dest": "t15",
+    "value": 1
+  },
+  {
+    "op": "load",
+    "dest": "t16",
+    "name": "lapiz"
+  },
+  {
+    "op": "positive",
+    "arg": "t15"
+  },
+  {
+    "op": "sub",
+    "dest": "t17",
+    "left": "t16",
+    "right": "t15"
+  },
+  {
+    "op": "store",
+    "name": "lapiz",
+    "arg": "t17"
+  },
+  {
+    "op": "label",
+    "name": "L2"
+  },
+  {
+    "op": "load",
+    "dest": "t18",
+    "name": "cuaderno"
+  },
+  {
+    "op": "const",
+    "dest": "t19",
+    "value": 0
+  },
+  {
+    "op": "cmp",
+    "dest": "t20",
+    "left": "t18",
+    "right": "t19",
+    "comparator": "=="
+  },
+  {
+    "op": "branch_false",
+    "arg": "t20",
+    "label": "L3"
+  },
+  {
+    "op": "const",
+    "dest": "t21",
+    "value": 5
+  },
+  {
+    "op": "load",
+    "dest": "t22",
+    "name": "cuaderno"
+  },
+  {
+    "op": "positive",
+    "arg": "t21"
+  },
+  {
+    "op": "add",
+    "dest": "t23",
+    "left": "t22",
+    "right": "t21"
+  },
+  {
+    "op": "store",
+    "name": "cuaderno",
+    "arg": "t23"
+  },
+  {
+    "op": "jump",
+    "label": "L4"
+  },
+  {
+    "op": "label",
+    "name": "L3"
+  },
+  {
+    "op": "load",
+    "dest": "t24",
+    "name": "cuaderno"
+  },
+  {
+    "op": "const",
+    "dest": "t25",
+    "value": 2
+  },
+  {
+    "op": "add",
+    "dest": "t26",
+    "left": "t24",
+    "right": "t25"
+  },
+  {
+    "op": "store",
+    "name": "cuaderno",
+    "arg": "t26"
+  },
+  {
+    "op": "label",
+    "name": "L4"
+  },
+  {
+    "op": "print",
+    "name": "lapiz"
+  },
+  {
+    "op": "print",
+    "name": "cuaderno"
+  }
+]

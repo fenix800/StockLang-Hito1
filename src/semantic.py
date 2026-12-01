@@ -10,11 +10,19 @@ from src.diagnostics import Diagnostic
 
 MAX_STOCK = 2**31 - 1
 MIN_INT = -(2**31)
+MAX_LITERAL_DIGITS = len(str(MAX_STOCK))
+
+
+def read_literal(lexeme: str) -> int | None:
+    """Convierte los dígitos significativos sin construir enteros arbitrarios."""
+    digits = lexeme.lstrip('0') or '0'
+    return int(digits) if len(digits) <= MAX_LITERAL_DIGITS else None
+
 
 @dataclass(frozen=True)
 class ProductSymbol:
     name: str
-    initial_stock: int
+    initial_stock: int | None
     line: int
 
 class SemanticAnalyzer(StockLangVisitor):
@@ -42,12 +50,12 @@ class SemanticAnalyzer(StockLangVisitor):
 
     def visitDeclaracion(self, ctx):
         token = ctx.ID().getSymbol()
-        value = int(ctx.NUMERO().getText())
         if token.text in self.symbols:
             self._error(token, 'E001', f"Producto '{token.text}' duplicado; primera declaración en línea {self.symbols[token.text].line}.")
             return
+        value = read_literal(ctx.NUMERO().getText())
         self.symbols[token.text] = ProductSymbol(token.text, value, token.line)
-        if value > MAX_STOCK:
+        if value is None or value > MAX_STOCK:
             self._error(ctx.NUMERO().getSymbol(), 'E003', f'Stock inicial fuera de [0, {MAX_STOCK}].')
             self.values[token.text] = None
         else:
@@ -127,7 +135,12 @@ class SemanticAnalyzer(StockLangVisitor):
 
     def visitFactor(self, ctx):
         if ctx.NUMERO():
-            return self._bounded(int(ctx.NUMERO().getText()), ctx.NUMERO().getSymbol())
+            value = read_literal(ctx.NUMERO().getText())
+            token = ctx.NUMERO().getSymbol()
+            if value is None:
+                self._error(token, 'E007', 'Desbordamiento de entero de 32 bits.')
+                return None
+            return self._bounded(value, token)
         if ctx.ID():
             return self.values[ctx.ID().getText()] if self._require_product(ctx.ID()) else None
         return self.visit(ctx.expresion())

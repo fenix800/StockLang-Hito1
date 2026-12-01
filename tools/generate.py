@@ -15,9 +15,9 @@ def main():
         parser.error(f"No existe el JAR: {jar}")
     subprocess.run([
         "java", "-jar", str(jar), "-Dlanguage=Python3", "-visitor",
-        "-no-listener", "-Xexact-output-dir", "-o", str(root / "generated"),
-        str(root / "grammar" / "StockLang.g4"),
-    ], check=True)
+        "-no-listener", "-Xexact-output-dir", "-o", "generated",
+        "grammar/StockLang.g4",
+    ], cwd=root, check=True)
     print("Reconocedores regenerados en generated/.")
 
 

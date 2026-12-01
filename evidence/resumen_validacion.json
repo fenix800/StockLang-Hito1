@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-01T16:40:46+00:00",
+  "platform": "Linux x86_64",
+  "python": "3.12.14",
+  "antlr_runtime": "4.13.2",
+  "llvmlite": "0.46.0",
+  "llvm": "20.1.8",
+  "target": "x86_64-unknown-linux-gnu",
+  "tests_run": 72,
+  "failures": 0,
+  "errors": 0,
+  "cli_cases": 14,
+  "cli_passed": 14,
+  "derivations": 24,
+  "construction_examples": 30,
+  "random_vm_programs": 80,
+  "native_output": [
+    "lapiz = 15",
+    "cuaderno = 5"
+  ],
+  "ok": true
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "file": "tokens.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/tokens.stock",
+      "--stage",
+      "lex",
+      "--tokens"
+    ],
+    "expected_exit": 0,
+    "observed_exit": 0,
+    "expected_output": "EOF",
+    "ok": true,
+    "stdout": "1:1 PRODUCTO       'producto'\n1:10 ID             'lapiz'\n1:16 STOCK          'stock'\n1:22 NUMERO         '10'\n1:24 PUNTO_COMA     ';'\n2:1 EOF            '<EOF>'\nANÁLISIS CORRECTO: léxico.\n",
+    "stderr": ""
+  },
+  {
+    "file": "valido.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/valido.stock"
+    ],
+    "expected_exit": 0,
+    "observed_exit": 0,
+    "expected_output": "ANÁLISIS CORRECTO",
+    "ok": true,
+    "stdout": "ANÁLISIS CORRECTO: semántico completo.\nTABLA DE SÍMBOLOS (stock declarado, sin ejecutar movimientos):\n  lapiz: entero, stock_inicial=100, línea=2\n  cuaderno: entero, stock_inicial=25, línea=3\nSTOCK FINAL VERIFICADO: {'lapiz': 130, 'cuaderno': 22}\n",
+    "stderr": ""
+  },
+  {
+    "file": "demo.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/demo.stock",
+      "--run",
+      "--emit-ir",
+      "evidence/demo.ir.json",
+      "--emit-llvm",
+      "evidence/demo.ll",
+      "--build-native",
+      "build/demo_validacion"
+    ],
+    "expected_exit": 0,
+    "observed_exit": 0,
+    "expected_output": "lapiz = 15\ncuaderno = 5",
+    "ok": true,
+    "stdout": "ANÁLISIS CORRECTO: semántico completo.\nTABLA DE SÍMBOLOS (stock declarado, sin ejecutar movimientos):\n  lapiz: entero, stock_inicial=10, línea=2\n  cuaderno: entero, stock_inicial=5, línea=3\nSTOCK FINAL VERIFICADO: {'lapiz': 15, 'cuaderno': 5}\nSALIDA DE LA MÁQUINA VIRTUAL:\nlapiz = 15\ncuaderno = 5\nGENERADO: evidence/demo.ir.json\nGENERADO: evidence/demo.ll\nGENERADO: build/demo_validacion\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_lexico.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_lexico.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "L001",
+    "ok": true,
+    "stdout": "LEXICO L001 [2:15] token recognition error at: '@'\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_sintactico.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_sintactico.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "S001",
+    "ok": true,
+    "stdout": "SINTACTICO S001 [3:1] missing ';' at 'mostrar'\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_duplicado.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_duplicado.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E001",
+    "ok": true,
+    "stdout": "SEMANTICO E001 [2:10] Producto 'lapiz' duplicado; primera declaración en línea 1.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_no_declarado.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_no_declarado.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E002",
+    "ok": true,
+    "stdout": "SEMANTICO E002 [2:8] Producto 'cuaderno' usado sin declarar.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_condicional.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_condicional.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E002",
+    "ok": true,
+    "stdout": "SEMANTICO E002 [3:21] Producto 'borrador' usado sin declarar.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_stock_inicial.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_stock_inicial.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E003",
+    "ok": true,
+    "stdout": "SEMANTICO E003 [1:22] Stock inicial fuera de [0, 2147483647].\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_cantidad.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_cantidad.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E004",
+    "ok": true,
+    "stdout": "SEMANTICO E004 [2:15] La cantidad del movimiento debe ser mayor que cero.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_ajuste_negativo.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_ajuste_negativo.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E005",
+    "ok": true,
+    "stdout": "SEMANTICO E005 [2:17] El ajuste no puede dejar stock negativo.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_insuficiente.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_insuficiente.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E006",
+    "ok": true,
+    "stdout": "SEMANTICO E006 [2:8] Stock insuficiente en 'lapiz': disponible 10, retiro 11.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "error_desbordamiento.stock",
+    "command": [
+      "python",
+      "driver.py",
+      "examples/error_desbordamiento.stock"
+    ],
+    "expected_exit": 1,
+    "observed_exit": 1,
+    "expected_output": "E007",
+    "ok": true,
+    "stdout": "SEMANTICO E007 [2:9] Desbordamiento de entero de 32 bits.\nANÁLISIS RECHAZADO: 1 error(es).\n",
+    "stderr": ""
+  },
+  {
+    "file": "demo_validacion",
+    "command": [
+      "./build/demo_validacion"
+    ],
+    "expected_exit": 0,
+    "observed_exit": 0,
+    "expected_output": [
+      "lapiz = 15",
+      "cuaderno = 5"
+    ],
+    "ok": true,
+    "stdout": "lapiz = 15\ncuaderno = 5\n",
+    "stderr": ""
+  }
+]

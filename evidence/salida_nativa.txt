@@ -1,0 +1,2 @@
+lapiz = 15
+cuaderno = 5

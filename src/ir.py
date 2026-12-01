@@ -1,6 +1,6 @@
-"""Backend de avance: código de tres direcciones y máquina virtual independiente."""
+"""Código de tres direcciones y máquina virtual independiente."""
 from generated.StockLangVisitor import StockLangVisitor
-from src.semantic import MAX_STOCK, MIN_INT
+from src.semantic import MAX_STOCK, MIN_INT, read_literal
 
 class IRGenerator(StockLangVisitor):
     def __init__(self):
@@ -16,7 +16,7 @@ class IRGenerator(StockLangVisitor):
         self.label_counter += 1
         return f'L{self.label_counter}'
     def visitDeclaracion(self, ctx):
-        self.emit('declare', name=ctx.ID().getText(), value=int(ctx.NUMERO().getText()))
+        self.emit('declare', name=ctx.ID().getText(), value=read_literal(ctx.NUMERO().getText()))
     def visitConsulta(self, ctx):
         self.emit('print', name=ctx.ID().getText())
     def visitMovimiento(self, ctx):
@@ -66,7 +66,7 @@ class IRGenerator(StockLangVisitor):
         if ctx.ID():
             self.emit('load', dest=dest, name=ctx.ID().getText())
         else:
-            self.emit('const', dest=dest, value=int(ctx.NUMERO().getText()))
+            self.emit('const', dest=dest, value=read_literal(ctx.NUMERO().getText()))
         return dest
 
 def execute(code):
